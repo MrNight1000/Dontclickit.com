@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>DontClickIt.com</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 20%;
+            background-color: white;
+        }
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            color: white;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #progress {
+            width: 70%;
+            background-color: grey;
+            margin: 20px auto;
+            display: none;
+        }
+        #bar {
+            height: 30px;
+            background-color: red;
+            width: 0%;
+        }
+        #downloadMessage {
+            display: none;
+            font-size: 1.5em;
+        }
+        #skull {
+            display: none;
+            font-size: 5em;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Are you sure you want to click this?</h1>
+    <button onclick="startLoading()">YES</button>
+    <button onclick="showNoMessage()">NO</button>
+
+    <div id="overlay">
+        <h1>Downloading your files...</h1>
+        <div id="progress">
+            <div id="bar"></div>
+        </div>
+        <div id="downloadMessage">Downloading files...</div>
+    </div>
+
+    <div id="skull">💀</div>
+
+    <script>
+        function startLoading() {
+            document.body.style.backgroundColor = "black";
+            document.getElementById('overlay').style.display = "flex";
+            document.getElementById('downloadMessage').style.display = "block";
+            let width = 0;
+            const progressBar = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(progressBar);
+                    showSkull();
+                } else {
+                    width++;
+                    document.getElementById("bar").style.width = width + '%';
+                }
+            }, 300); // 30 Sekunden für 100%
+        }
+
+        function showSkull() {
+            document.getElementById('overlay').style.display = "none";
+            document.getElementById('skull').style.display = "block";
+            document.getElementById('skull').innerHTML = "Thank you for all of your data! 💀";
+        }
+
+        function showNoMessage() {
+            document.body.innerHTML = "<h1>Oh okay!</h1>";
+        }
+    </script>
+</body>
+</html>
